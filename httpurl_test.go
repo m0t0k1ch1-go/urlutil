@@ -263,6 +263,64 @@ func TestMustNewHTTPURLFromString(t *testing.T) {
 	})
 }
 
+func TestHTTPURL_Origin(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
+		tcs := []struct {
+			name string
+			in   urlutil.HTTPURL
+			want string
+		}{
+			{
+				"http",
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com"),
+				"http://m0t0k1ch1.com",
+			},
+			{
+				"https",
+				urlutil.MustNewHTTPURLFromString("https://m0t0k1ch1.com"),
+				"https://m0t0k1ch1.com",
+			},
+			{
+				"http: with userinfo",
+				urlutil.MustNewHTTPURLFromString("http://foo:bar@m0t0k1ch1.com"),
+				"http://m0t0k1ch1.com",
+			},
+			{
+				"http: with uppercase host",
+				urlutil.MustNewHTTPURLFromString("http://M0T0K1CH1.com"),
+				"http://M0T0K1CH1.com",
+			},
+			{
+				"http: with default port",
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com:80"),
+				"http://m0t0k1ch1.com:80",
+			},
+			{
+				"http: with path",
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com/foo/bar"),
+				"http://m0t0k1ch1.com",
+			},
+			{
+				"http: with query",
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com?foo=bar"),
+				"http://m0t0k1ch1.com",
+			},
+			{
+				"http: with fragment",
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com#foobar"),
+				"http://m0t0k1ch1.com",
+			},
+		}
+
+		for _, tc := range tcs {
+			t.Run(tc.name, func(t *testing.T) {
+				hu := tc.in.Origin()
+				require.Equal(t, tc.want, hu.String())
+			})
+		}
+	})
+}
+
 func TestHTTPURL_URL(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		tcs := []struct {

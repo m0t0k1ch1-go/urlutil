@@ -101,6 +101,17 @@ func (hu *HTTPURL) setString(s string) error {
 	return hu.setURL(u)
 }
 
+// Origin returns a new [HTTPURL] with only the scheme and host of hu.
+// It keeps the host as is, including its case and port.
+func (hu HTTPURL) Origin() HTTPURL {
+	return HTTPURL{
+		u: url.URL{
+			Scheme: hu.u.Scheme,
+			Host:   hu.u.Host,
+		},
+	}
+}
+
 // URL returns a copy of the underlying [url.URL].
 func (hu HTTPURL) URL() *url.URL {
 	return hu.u.Clone()
