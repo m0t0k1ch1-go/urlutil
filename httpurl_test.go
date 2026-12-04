@@ -263,46 +263,6 @@ func TestMustNewHTTPURLFromString(t *testing.T) {
 	})
 }
 
-func TestHTTPURL_URL(t *testing.T) {
-	t.Run("success", func(t *testing.T) {
-		tcs := []struct {
-			name string
-			in   urlutil.HTTPURL
-			want string
-		}{
-			{
-				"http",
-				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com"),
-				"http://m0t0k1ch1.com",
-			},
-			{
-				"https",
-				urlutil.MustNewHTTPURLFromString("https://m0t0k1ch1.com"),
-				"https://m0t0k1ch1.com",
-			},
-		}
-
-		for _, tc := range tcs {
-			t.Run(tc.name, func(t *testing.T) {
-				u := tc.in.URL()
-				require.Equal(t, tc.want, u.String())
-			})
-		}
-	})
-
-	t.Run("success: no aliasing", func(t *testing.T) {
-		hu := urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com")
-		u := hu.URL()
-		require.Equal(t, "http://m0t0k1ch1.com", u.String())
-
-		u.Scheme = "https"
-		u.Host = "m0t0k1ch2.com"
-		require.Equal(t, "https://m0t0k1ch2.com", u.String())
-
-		require.Equal(t, "http://m0t0k1ch1.com", hu.String())
-	})
-}
-
 func TestHTTPURL_Origin(t *testing.T) {
 	t.Run("success", func(t *testing.T) {
 		tcs := []struct {
@@ -363,6 +323,46 @@ func TestHTTPURL_Origin(t *testing.T) {
 				require.Equal(t, tc.want, hu.String())
 			})
 		}
+	})
+}
+
+func TestHTTPURL_URL(t *testing.T) {
+	t.Run("success", func(t *testing.T) {
+		tcs := []struct {
+			name string
+			in   urlutil.HTTPURL
+			want string
+		}{
+			{
+				"http",
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com"),
+				"http://m0t0k1ch1.com",
+			},
+			{
+				"https",
+				urlutil.MustNewHTTPURLFromString("https://m0t0k1ch1.com"),
+				"https://m0t0k1ch1.com",
+			},
+		}
+
+		for _, tc := range tcs {
+			t.Run(tc.name, func(t *testing.T) {
+				u := tc.in.URL()
+				require.Equal(t, tc.want, u.String())
+			})
+		}
+	})
+
+	t.Run("success: no aliasing", func(t *testing.T) {
+		hu := urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com")
+		u := hu.URL()
+		require.Equal(t, "http://m0t0k1ch1.com", u.String())
+
+		u.Scheme = "https"
+		u.Host = "m0t0k1ch2.com"
+		require.Equal(t, "https://m0t0k1ch2.com", u.String())
+
+		require.Equal(t, "http://m0t0k1ch1.com", hu.String())
 	})
 }
 
