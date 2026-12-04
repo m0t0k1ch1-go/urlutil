@@ -281,6 +281,16 @@ func TestHTTPURL_Origin(t *testing.T) {
 				"https://m0t0k1ch1.com",
 			},
 			{
+				"http: with userinfo",
+				urlutil.MustNewHTTPURLFromString("http://foo:bar@m0t0k1ch1.com"),
+				"http://m0t0k1ch1.com",
+			},
+			{
+				"http: with uppercase host",
+				urlutil.MustNewHTTPURLFromString("http://M0T0K1CH1.com"),
+				"http://M0T0K1CH1.com",
+			},
+			{
 				"http: with port",
 				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com:8080"),
 				"http://m0t0k1ch1.com:8080",
@@ -289,16 +299,6 @@ func TestHTTPURL_Origin(t *testing.T) {
 				"http: with default port",
 				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com:80"),
 				"http://m0t0k1ch1.com:80",
-			},
-			{
-				"http: with uppercase host",
-				urlutil.MustNewHTTPURLFromString("http://M0T0K1CH1.com"),
-				"http://M0T0K1CH1.com",
-			},
-			{
-				"http: with userinfo",
-				urlutil.MustNewHTTPURLFromString("http://foo:bar@m0t0k1ch1.com"),
-				"http://m0t0k1ch1.com",
 			},
 			{
 				"http: with path",
