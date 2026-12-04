@@ -297,7 +297,7 @@ func TestHTTPURL_Origin(t *testing.T) {
 			},
 			{
 				"http: with userinfo",
-				urlutil.MustNewHTTPURLFromString("http://user:password@m0t0k1ch1.com"),
+				urlutil.MustNewHTTPURLFromString("http://foo:bar@m0t0k1ch1.com"),
 				"http://m0t0k1ch1.com",
 			},
 			{
@@ -312,7 +312,7 @@ func TestHTTPURL_Origin(t *testing.T) {
 			},
 			{
 				"http: with fragment",
-				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com#foo"),
+				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com#foobar"),
 				"http://m0t0k1ch1.com",
 			},
 		}
