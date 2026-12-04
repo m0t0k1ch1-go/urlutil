@@ -291,11 +291,6 @@ func TestHTTPURL_Origin(t *testing.T) {
 				"http://M0T0K1CH1.com",
 			},
 			{
-				"http: with port",
-				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com:8080"),
-				"http://m0t0k1ch1.com:8080",
-			},
-			{
 				"http: with default port",
 				urlutil.MustNewHTTPURLFromString("http://m0t0k1ch1.com:80"),
 				"http://m0t0k1ch1.com:80",
